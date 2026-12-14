@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>LearnEasy - Login</title>
 
 <style>
@@ -185,15 +186,19 @@ button:focus-visible {
     .login-card {
         padding: 30px 15px;
     }
+
     .roles {
         gap: 7px;
     }
+
     .role {
         padding: 15px 4px;
     }
+
     .emoji {
         font-size: 30px;
     }
+
     .role h3 {
         font-size: 13px;
     }
@@ -206,39 +211,51 @@ button:focus-visible {
 <div class="login-card">
 
     <h1 class="logo">🌈 LearnEasy</h1>
+
     <h2>Let's Learn Together!</h2>
 
     <p class="subtitle">
         Welcome! Choose your role to continue.
     </p>
 
+    <!-- ROLE SELECTION -->
+
     <div class="roles">
 
         <div class="role student"
-             role="button" tabindex="0"
+             role="button"
+             tabindex="0"
              aria-pressed="false"
              onclick="selectRole(this, 'Student')"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRole(this,'Student')}">
+
             <div class="emoji">🧒</div>
             <h3>Student</h3>
+
         </div>
 
         <div class="role teacher"
-             role="button" tabindex="0"
+             role="button"
+             tabindex="0"
              aria-pressed="false"
              onclick="selectRole(this, 'Teacher')"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRole(this,'Teacher')}">
+
             <div class="emoji">👩‍🏫</div>
             <h3>Teacher</h3>
+
         </div>
 
         <div class="role parent"
-             role="button" tabindex="0"
+             role="button"
+             tabindex="0"
              aria-pressed="false"
              onclick="selectRole(this, 'Parent')"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRole(this,'Parent')}">
+
             <div class="emoji">👨‍👩‍👧</div>
             <h3>Parent</h3>
+
         </div>
 
     </div>
@@ -248,13 +265,17 @@ button:focus-visible {
     <div class="name-section" id="nameSection">
 
         <h3>🌟 Hello, Little Learner!</h3>
+
         <p>What is your name?</p>
 
-        <input type="text"
-               id="studentName"
-               placeholder="Enter your name here..."
-               maxlength="40"
-               autocomplete="name">
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Enter your name here..."
+            maxlength="40"
+            autocomplete="name"
+        >
+
     </div>
 
     <!-- PARENT AND TEACHER LOGIN -->
@@ -263,25 +284,30 @@ button:focus-visible {
 
         <h3 id="authHeading">Welcome!</h3>
 
-        <p id="authSubtitle">
-            Enter your email and password to continue.
-        </p>
+        <p>Enter your email and password to continue.</p>
 
         <label for="email">Email Address</label>
 
-        <input type="email"
-               id="email"
-               placeholder="Enter your email"
-               autocomplete="username">
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+        >
 
         <label for="password">Password</label>
 
-        <input type="password"
-               id="password"
-               placeholder="Enter your password"
-               autocomplete="current-password">
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            minlength="4"
+        >
 
     </div>
+
+    <!-- CONTINUE BUTTON -->
 
     <button onclick="continueLogin()" id="continueBtn">
         Continue →
@@ -298,11 +324,15 @@ button:focus-visible {
 
 let selectedRole = "";
 
+// ROLE SELECTION
+
 function selectRole(element, role) {
 
     document.querySelectorAll(".role").forEach(card => {
+
         card.classList.remove("selected");
         card.setAttribute("aria-pressed", "false");
+
     });
 
     element.classList.add("selected");
@@ -320,6 +350,7 @@ function selectRole(element, role) {
     if (role === "Student") {
 
         nameSection.style.display = "block";
+
         button.innerHTML = "Start Learning! 🚀";
 
         document.getElementById("studentName").focus();
@@ -327,23 +358,29 @@ function selectRole(element, role) {
     } else {
 
         authSection.style.display = "block";
+
         button.innerHTML = "Login →";
 
         document.getElementById("authHeading").innerText =
-            role === "Teacher" ? "👩‍🏫 Teacher Login" : "👨‍👩‍👧 Parent Login";
-
-        document.getElementById("authSubtitle").innerText =
-            "Enter your email and password to continue.";
+            role === "Teacher"
+            ? "👩‍🏫 Teacher Login"
+            : "👨‍👩‍👧 Parent Login";
 
         document.getElementById("email").focus();
+
     }
+
 }
+
+// LOGIN FUNCTION
 
 function continueLogin() {
 
     if (selectedRole === "") {
+
         alert("Please select your role!");
         return;
+
     }
 
     // STUDENT LOGIN
@@ -353,64 +390,78 @@ function continueLogin() {
         const name = document.getElementById("studentName").value.trim();
 
         if (name === "") {
+
             alert("Please enter your name!");
+
             document.getElementById("studentName").focus();
+
             return;
+
         }
 
         localStorage.setItem("studentName", name);
         localStorage.setItem("userRole", "Student");
 
         window.location.href = "student-dashboard.html";
+
         return;
+
     }
 
-    // PARENT AND TEACHER DEMO LOGIN
+    // PARENT AND TEACHER LOGIN
 
     const email = document.getElementById("email").value.trim();
+
     const password = document.getElementById("password").value;
 
     if (email === "" || password === "") {
+
         alert("Please enter both email and password!");
+
         return;
+
     }
 
-    if (!document.getElementById("email").checkValidity()) {
+    // EMAIL VALIDATION
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+
         alert("Please enter a valid email address!");
+
         return;
+
     }
 
-    // DEMO CREDENTIALS
+    if (password.length < 4) {
 
-    const accounts = {
-        Teacher: {
-            email: "teacher@learneasy.com",
-            password: "teacher123"
-        },
-        Parent: {
-            email: "parent@learneasy.com",
-            password: "parent123"
-        }
-    };
+        alert("Password must contain at least 4 characters!");
 
-    const account = accounts[selectedRole];
-
-    if (
-        email.toLowerCase() !== account.email ||
-        password !== account.password
-    ) {
-        alert("Incorrect email or password!");
         return;
+
     }
+
+    // SAVE LOGIN DETAILS FOR DEMO
 
     localStorage.setItem("userRole", selectedRole);
+
     localStorage.setItem("userEmail", email);
 
+    // DASHBOARD REDIRECTION
+
     if (selectedRole === "Teacher") {
+
         window.location.href = "teacher-dashboard.html";
-    } else {
-        window.location.href = "parent-dashboard.html";
+
     }
+
+    else if (selectedRole === "Parent") {
+
+        window.location.href = "parent-dashboard.html";
+
+    }
+
 }
 
 </script>
