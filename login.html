@@ -4,13 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>LearnEasy - Login</title>
 
 <style>
-
-/* GENERAL */
-
 * {
     margin: 0;
     padding: 0;
@@ -26,8 +22,6 @@ body {
     align-items: center;
     padding: 20px;
 }
-
-/* LOGIN CARD */
 
 .login-card {
     background: white;
@@ -58,8 +52,6 @@ h2 {
     font-size: 17px;
 }
 
-/* ROLE CARDS */
-
 .roles {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -81,7 +73,6 @@ h2 {
 
 .role:focus-visible {
     outline: 3px solid #2868b8;
-    outline-offset: 3px;
 }
 
 .role.selected {
@@ -89,17 +80,9 @@ h2 {
     box-shadow: 0 4px 12px rgba(52,127,203,0.2);
 }
 
-.student {
-    background: #e8f4ff;
-}
-
-.teacher {
-    background: #fff2d9;
-}
-
-.parent {
-    background: #fce9f1;
-}
+.student { background: #e8f4ff; }
+.teacher { background: #fff2d9; }
+.parent { background: #fce9f1; }
 
 .emoji {
     font-size: 40px;
@@ -111,43 +94,52 @@ h2 {
     font-size: 16px;
 }
 
-/* STUDENT NAME */
-
-.name-section {
+.name-section,
+.auth-section {
     display: none;
     margin-bottom: 22px;
     text-align: left;
     animation: fadeIn 0.4s ease;
 }
 
-.name-section h3 {
+.name-section h3,
+.auth-section h3 {
     color: #34445a;
     text-align: center;
     margin-bottom: 10px;
     font-size: 20px;
 }
 
-.name-section p {
+.name-section p,
+.auth-section p {
     text-align: center;
     color: #64748b;
     margin-bottom: 15px;
     font-size: 15px;
 }
 
-.name-section input {
+.name-section input,
+.auth-section input {
     width: 100%;
     padding: 15px;
     border: 2px solid #c8e1fa;
     border-radius: 12px;
-    font-size: 17px;
+    font-size: 16px;
     outline: none;
+    margin-bottom: 13px;
 }
 
-.name-section input:focus {
+.name-section input:focus,
+.auth-section input:focus {
     border-color: #347fcb;
 }
 
-/* CONTINUE BUTTON */
+.auth-section label {
+    display: block;
+    color: #34445a;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
 
 button {
     width: 100%;
@@ -171,8 +163,6 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
-/* FOOTER */
-
 .footer {
     margin-top: 25px;
     color: #64748b;
@@ -185,39 +175,29 @@ button:focus-visible {
         opacity: 0;
         transform: translateY(10px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* MOBILE RESPONSIVE */
-
 @media(max-width: 400px) {
-
     .login-card {
         padding: 30px 15px;
     }
-
     .roles {
         gap: 7px;
     }
-
     .role {
         padding: 15px 4px;
     }
-
     .emoji {
         font-size: 30px;
     }
-
     .role h3 {
         font-size: 13px;
     }
-
 }
-
 </style>
 </head>
 
@@ -225,83 +205,87 @@ button:focus-visible {
 
 <div class="login-card">
 
-    <!-- LOGO -->
-
     <h1 class="logo">🌈 LearnEasy</h1>
-
     <h2>Let's Learn Together!</h2>
 
     <p class="subtitle">
         Welcome! Choose your role to continue.
     </p>
 
-    <!-- ROLE SELECTION -->
-
     <div class="roles">
 
         <div class="role student"
-             role="button"
-             tabindex="0"
+             role="button" tabindex="0"
              aria-pressed="false"
              onclick="selectRole(this, 'Student')"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRole(this,'Student')}">
-
             <div class="emoji">🧒</div>
             <h3>Student</h3>
-
         </div>
 
         <div class="role teacher"
-             role="button"
-             tabindex="0"
+             role="button" tabindex="0"
              aria-pressed="false"
              onclick="selectRole(this, 'Teacher')"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRole(this,'Teacher')}">
-
             <div class="emoji">👩‍🏫</div>
             <h3>Teacher</h3>
-
         </div>
 
         <div class="role parent"
-             role="button"
-             tabindex="0"
+             role="button" tabindex="0"
              aria-pressed="false"
              onclick="selectRole(this, 'Parent')"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRole(this,'Parent')}">
-
             <div class="emoji">👨‍👩‍👧</div>
             <h3>Parent</h3>
-
         </div>
 
     </div>
 
-    <!-- STUDENT NAME SECTION -->
+    <!-- STUDENT LOGIN -->
 
     <div class="name-section" id="nameSection">
 
         <h3>🌟 Hello, Little Learner!</h3>
-
         <p>What is your name?</p>
 
-        <input
-            type="text"
-            id="studentName"
-            placeholder="Enter your name here..."
-            maxlength="40"
-            autocomplete="name"
-        >
-
+        <input type="text"
+               id="studentName"
+               placeholder="Enter your name here..."
+               maxlength="40"
+               autocomplete="name">
     </div>
 
-    <!-- CONTINUE BUTTON -->
+    <!-- PARENT AND TEACHER LOGIN -->
+
+    <div class="auth-section" id="authSection">
+
+        <h3 id="authHeading">Welcome!</h3>
+
+        <p id="authSubtitle">
+            Enter your email and password to continue.
+        </p>
+
+        <label for="email">Email Address</label>
+
+        <input type="email"
+               id="email"
+               placeholder="Enter your email"
+               autocomplete="username">
+
+        <label for="password">Password</label>
+
+        <input type="password"
+               id="password"
+               placeholder="Enter your password"
+               autocomplete="current-password">
+
+    </div>
 
     <button onclick="continueLogin()" id="continueBtn">
         Continue →
     </button>
-
-    <!-- FOOTER -->
 
     <p class="footer">
         Every child can learn.<br>
@@ -312,112 +296,121 @@ button:focus-visible {
 
 <script>
 
-/* SELECTED ROLE */
-
 let selectedRole = "";
-
-/* ROLE SELECTION FUNCTION */
 
 function selectRole(element, role) {
 
     document.querySelectorAll(".role").forEach(card => {
-
         card.classList.remove("selected");
-
         card.setAttribute("aria-pressed", "false");
-
     });
 
     element.classList.add("selected");
-
     element.setAttribute("aria-pressed", "true");
 
     selectedRole = role;
 
-    const nameSection =
-        document.getElementById("nameSection");
+    const nameSection = document.getElementById("nameSection");
+    const authSection = document.getElementById("authSection");
+    const button = document.getElementById("continueBtn");
 
-    const button =
-        document.getElementById("continueBtn");
+    nameSection.style.display = "none";
+    authSection.style.display = "none";
 
     if (role === "Student") {
 
         nameSection.style.display = "block";
-
         button.innerHTML = "Start Learning! 🚀";
 
         document.getElementById("studentName").focus();
 
+    } else {
+
+        authSection.style.display = "block";
+        button.innerHTML = "Login →";
+
+        document.getElementById("authHeading").innerText =
+            role === "Teacher" ? "👩‍🏫 Teacher Login" : "👨‍👩‍👧 Parent Login";
+
+        document.getElementById("authSubtitle").innerText =
+            "Enter your email and password to continue.";
+
+        document.getElementById("email").focus();
     }
-
-    else {
-
-        nameSection.style.display = "none";
-
-        button.innerHTML = "Continue →";
-
-    }
-
 }
-
-/* LOGIN AND DASHBOARD REDIRECTION */
 
 function continueLogin() {
 
     if (selectedRole === "") {
-
         alert("Please select your role!");
-
         return;
-
     }
 
-    /* STUDENT LOGIN */
+    // STUDENT LOGIN
 
     if (selectedRole === "Student") {
 
-        const name = document
-            .getElementById("studentName")
-            .value.trim();
+        const name = document.getElementById("studentName").value.trim();
 
         if (name === "") {
-
             alert("Please enter your name!");
-
             document.getElementById("studentName").focus();
-
             return;
-
         }
 
         localStorage.setItem("studentName", name);
-
         localStorage.setItem("userRole", "Student");
 
         window.location.href = "student-dashboard.html";
-
+        return;
     }
 
-    /* TEACHER LOGIN */
+    // PARENT AND TEACHER DEMO LOGIN
 
-    else if (selectedRole === "Teacher") {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-        localStorage.setItem("userRole", "Teacher");
+    if (email === "" || password === "") {
+        alert("Please enter both email and password!");
+        return;
+    }
 
+    if (!document.getElementById("email").checkValidity()) {
+        alert("Please enter a valid email address!");
+        return;
+    }
+
+    // DEMO CREDENTIALS
+
+    const accounts = {
+        Teacher: {
+            email: "teacher@learneasy.com",
+            password: "teacher123"
+        },
+        Parent: {
+            email: "parent@learneasy.com",
+            password: "parent123"
+        }
+    };
+
+    const account = accounts[selectedRole];
+
+    if (
+        email.toLowerCase() !== account.email ||
+        password !== account.password
+    ) {
+        alert("Incorrect email or password!");
+        return;
+    }
+
+    localStorage.setItem("userRole", selectedRole);
+    localStorage.setItem("userEmail", email);
+
+    if (selectedRole === "Teacher") {
         window.location.href = "teacher-dashboard.html";
-
-    }
-
-    /* PARENT LOGIN */
-
-    else if (selectedRole === "Parent") {
-
-        localStorage.setItem("userRole", "Parent");
-
+    } else {
         window.location.href = "parent-dashboard.html";
-
     }
-
 }
 
 </script>
