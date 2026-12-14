@@ -1,470 +1,51 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+// STUDENT LOGIN
 
-<title>LearnEasy - Login</title>
+if (selectedRole === "Student") {
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    const name = document.getElementById("studentName").value.trim();
 
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #dff2ff, #eaf5ff, #f4edff);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.login-card {
-    background: white;
-    width: 100%;
-    max-width: 500px;
-    padding: 40px 30px;
-    border-radius: 25px;
-    text-align: center;
-    box-shadow: 0 8px 30px rgba(65,105,160,0.15);
-    border: 1px solid #dce7f5;
-}
-
-.logo {
-    color: #2868b8;
-    font-size: 38px;
-    margin-bottom: 12px;
-}
-
-h2 {
-    color: #34445a;
-    font-size: 25px;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    color: #64748b;
-    margin-bottom: 30px;
-    font-size: 17px;
-}
-
-.roles {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 25px;
-}
-
-.role {
-    padding: 22px 8px;
-    border: 3px solid transparent;
-    border-radius: 17px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.role:hover {
-    transform: translateY(-5px);
-}
-
-.role:focus-visible {
-    outline: 3px solid #2868b8;
-}
-
-.role.selected {
-    border-color: #347fcb;
-    box-shadow: 0 4px 12px rgba(52,127,203,0.2);
-}
-
-.student { background: #e8f4ff; }
-.teacher { background: #fff2d9; }
-.parent { background: #fce9f1; }
-
-.emoji {
-    font-size: 40px;
-    margin-bottom: 12px;
-}
-
-.role h3 {
-    color: #34445a;
-    font-size: 16px;
-}
-
-.name-section,
-.auth-section {
-    display: none;
-    margin-bottom: 22px;
-    text-align: left;
-    animation: fadeIn 0.4s ease;
-}
-
-.name-section h3,
-.auth-section h3 {
-    color: #34445a;
-    text-align: center;
-    margin-bottom: 10px;
-    font-size: 20px;
-}
-
-.name-section p,
-.auth-section p {
-    text-align: center;
-    color: #64748b;
-    margin-bottom: 15px;
-    font-size: 15px;
-}
-
-.name-section input,
-.auth-section input {
-    width: 100%;
-    padding: 15px;
-    border: 2px solid #c8e1fa;
-    border-radius: 12px;
-    font-size: 16px;
-    outline: none;
-    margin-bottom: 13px;
-}
-
-.name-section input:focus,
-.auth-section input:focus {
-    border-color: #347fcb;
-}
-
-.auth-section label {
-    display: block;
-    color: #34445a;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
-
-button {
-    width: 100%;
-    padding: 17px;
-    border: none;
-    border-radius: 12px;
-    background: #347fcb;
-    color: white;
-    font-size: 19px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    background: #2868b8;
-}
-
-button:focus-visible {
-    outline: 3px solid #163f70;
-    outline-offset: 3px;
-}
-
-.footer {
-    margin-top: 25px;
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@media(max-width: 400px) {
-    .login-card {
-        padding: 30px 15px;
-    }
-
-    .roles {
-        gap: 7px;
-    }
-
-    .role {
-        padding: 15px 4px;
-    }
-
-    .emoji {
-        font-size: 30px;
-    }
-
-    .role h3 {
-        font-size: 13px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div class="login-card">
-
-    <h1 class="logo">🌈 LearnEasy</h1>
-
-    <h2>Let's Learn Together!</h2>
-
-    <p class="subtitle">
-        Welcome! Choose your role to continue.
-    </p>
-
-    <!-- ROLE SELECTION -->
-
-    <div class="roles">
-
-        <div class="role student"
-             role="button"
-             tabindex="0"
-             aria-pressed="false"
-             onclick="selectRole(this, 'Student')"
-             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRole(this,'Student')}">
-
-            <div class="emoji">🧒</div>
-            <h3>Student</h3>
-
-        </div>
-
-        <div class="role teacher"
-             role="button"
-             tabindex="0"
-             aria-pressed="false"
-             onclick="selectRole(this, 'Teacher')"
-             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRole(this,'Teacher')}">
-
-            <div class="emoji">👩‍🏫</div>
-            <h3>Teacher</h3>
-
-        </div>
-
-        <div class="role parent"
-             role="button"
-             tabindex="0"
-             aria-pressed="false"
-             onclick="selectRole(this, 'Parent')"
-             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRole(this,'Parent')}">
-
-            <div class="emoji">👨‍👩‍👧</div>
-            <h3>Parent</h3>
-
-        </div>
-
-    </div>
-
-    <!-- STUDENT LOGIN -->
-
-    <div class="name-section" id="nameSection">
-
-        <h3>🌟 Hello, Little Learner!</h3>
-
-        <p>What is your name?</p>
-
-        <input
-            type="text"
-            id="studentName"
-            placeholder="Enter your name here..."
-            maxlength="40"
-            autocomplete="name"
-        >
-
-    </div>
-
-    <!-- PARENT AND TEACHER LOGIN -->
-
-    <div class="auth-section" id="authSection">
-
-        <h3 id="authHeading">Welcome!</h3>
-
-        <p>Enter your email and password to continue.</p>
-
-        <label for="email">Email Address</label>
-
-        <input
-            type="email"
-            id="email"
-            placeholder="Enter your email"
-            autocomplete="email"
-        >
-
-        <label for="password">Password</label>
-
-        <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            minlength="4"
-        >
-
-    </div>
-
-    <!-- CONTINUE BUTTON -->
-
-    <button onclick="continueLogin()" id="continueBtn">
-        Continue →
-    </button>
-
-    <p class="footer">
-        Every child can learn.<br>
-        Every child can shine! ⭐
-    </p>
-
-</div>
-
-<script>
-
-let selectedRole = "";
-
-// ROLE SELECTION
-
-function selectRole(element, role) {
-
-    document.querySelectorAll(".role").forEach(card => {
-
-        card.classList.remove("selected");
-        card.setAttribute("aria-pressed", "false");
-
-    });
-
-    element.classList.add("selected");
-    element.setAttribute("aria-pressed", "true");
-
-    selectedRole = role;
-
-    const nameSection = document.getElementById("nameSection");
-    const authSection = document.getElementById("authSection");
-    const button = document.getElementById("continueBtn");
-
-    nameSection.style.display = "none";
-    authSection.style.display = "none";
-
-    if (role === "Student") {
-
-        nameSection.style.display = "block";
-
-        button.innerHTML = "Start Learning! 🚀";
-
-        document.getElementById("studentName").focus();
-
-    } else {
-
-        authSection.style.display = "block";
-
-        button.innerHTML = "Login →";
-
-        document.getElementById("authHeading").innerText =
-            role === "Teacher"
-            ? "👩‍🏫 Teacher Login"
-            : "👨‍👩‍👧 Parent Login";
-
-        document.getElementById("email").focus();
-
-    }
-
-}
-
-// LOGIN FUNCTION
-
-function continueLogin() {
-
-    if (selectedRole === "") {
-
-        alert("Please select your role!");
+    if (name === "") {
+        alert("Please enter your name!");
         return;
-
     }
 
-    // STUDENT LOGIN
+    // Get previously saved students
+    let students = JSON.parse(
+        localStorage.getItem("studentRecords") || "[]"
+    );
 
-    if (selectedRole === "Student") {
+    // Find existing student by name
+    let student = students.find(
+        s => s.name.toLowerCase() === name.toLowerCase()
+    );
 
-        const name = document.getElementById("studentName").value.trim();
+    // Create a new record if student is new
+    if (!student) {
 
-        if (name === "") {
+        student = {
+            id: Date.now().toString(),
+            name: name,
+            progress: {},
+            joined: new Date().toLocaleDateString()
+        };
 
-            alert("Please enter your name!");
+        students.push(student);
 
-            document.getElementById("studentName").focus();
-
-            return;
-
-        }
-
-        localStorage.setItem("studentName", name);
-        localStorage.setItem("userRole", "Student");
-
-        window.location.href = "student-dashboard.html";
-
-        return;
-
+        localStorage.setItem(
+            "studentRecords",
+            JSON.stringify(students)
+        );
     }
 
-    // PARENT AND TEACHER LOGIN
+    // Remember the currently logged-in student
+    sessionStorage.setItem("activeStudentId", student.id);
+    sessionStorage.setItem("userName", student.name);
 
-    const email = document.getElementById("email").value.trim();
+    localStorage.setItem("studentName", student.name);
+    localStorage.setItem("userRole", "Student");
 
-    const password = document.getElementById("password").value;
+    window.location.href = "student-dashboard.html";
 
-    if (email === "" || password === "") {
-
-        alert("Please enter both email and password!");
-
-        return;
-
-    }
-
-    // EMAIL VALIDATION
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
-
-        alert("Please enter a valid email address!");
-
-        return;
-
-    }
-
-    if (password.length < 4) {
-
-        alert("Password must contain at least 4 characters!");
-
-        return;
-
-    }
-
-    // SAVE LOGIN DETAILS FOR DEMO
-
-    localStorage.setItem("userRole", selectedRole);
-
-    localStorage.setItem("userEmail", email);
-
-    // DASHBOARD REDIRECTION
-
-    if (selectedRole === "Teacher") {
-
-        window.location.href = "teacher-dashboard.html";
-
-    }
-
-    else if (selectedRole === "Parent") {
-
-        window.location.href = "parent-dashboard.html";
-
-    }
-
+    return;
 }
-
-</script>
-
-</body>
-</html>
