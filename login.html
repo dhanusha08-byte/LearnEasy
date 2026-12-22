@@ -12,276 +12,254 @@
         }
 
         body {
-            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #e8eaf6);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #E5ECFA, #F8EAF3);
-            color: #34445A;
+            margin: 0;
             padding: 20px;
         }
 
-        .login-container {
-            width: 100%;
-            max-width: 430px;
+        .login-box {
             background: white;
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: 0 5px 25px rgba(70, 80, 120, 0.12);
+            width: 100%;
+            max-width: 400px;
+            padding: 35px 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
             text-align: center;
         }
 
-        .logo {
-            font-size: 48px;
-            margin-bottom: 10px;
-        }
-
         h1 {
-            color: #4779AD;
+            color: #8e5a9e;
             margin-bottom: 8px;
         }
 
         .subtitle {
-            color: #77849A;
-            margin-bottom: 28px;
-        }
-
-        .role-buttons {
-            display: flex;
-            gap: 12px;
+            color: #777;
             margin-bottom: 25px;
-        }
-
-        .role-buttons button {
-            flex: 1;
-            padding: 13px 8px;
-            background: #EDF2FA;
-            color: #4779AD;
-            border: 2px solid transparent;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .role-buttons button.active {
-            background: #DCE8F8;
-            border-color: #78A9DC;
         }
 
         label {
             display: block;
             text-align: left;
-            margin-bottom: 8px;
+            margin: 15px 0 7px;
+            color: #555;
             font-weight: bold;
         }
 
-        input {
+        select, input {
             width: 100%;
-            padding: 14px;
-            border: 1px solid #D5DFED;
-            border-radius: 10px;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
             font-size: 16px;
-            margin-bottom: 20px;
-            outline: none;
         }
 
-        input:focus {
-            border-color: #78A9DC;
+        input:focus, select:focus {
+            outline: 2px solid #d8a5df;
         }
 
-        .login-btn {
+        button {
             width: 100%;
             padding: 14px;
-            background: #78A9DC;
-            color: white;
+            margin-top: 25px;
             border: none;
-            border-radius: 10px;
-            font-size: 16px;
+            border-radius: 8px;
+            background: #b47ac0;
+            color: white;
+            font-size: 17px;
             font-weight: bold;
             cursor: pointer;
         }
 
-        .login-btn:hover {
-            background: #5E91C7;
+        button:hover {
+            background: #965da5;
         }
 
-        .footer {
-            margin-top: 25px;
+        .message {
+            color: #777;
             font-size: 13px;
-            color: #8994A5;
-        }
-
-        @media(max-width: 450px) {
-            .login-container {
-                padding: 25px 20px;
-            }
+            margin-top: 20px;
         }
     </style>
 </head>
 
 <body>
 
-<div class="login-container">
+<div class="login-box">
 
-    <div class="logo">🎓</div>
+    <h1>🌸 LearnEasy</h1>
+    <p class="subtitle">Welcome! Let's start learning.</p>
 
-    <h1>LearnEasy</h1>
+    <form id="loginForm">
 
-    <p class="subtitle">
-        Making Learning Easy and Fun!
-    </p>
+        <label for="role">Select Your Role</label>
+        <select id="role" onchange="changeLoginFields()">
+            <option value="Student">Student</option>
+            <option value="Parent">Parent</option>
+            <option value="Teacher">Teacher</option>
+        </select>
 
-    <div class="role-buttons">
+        <div id="studentFields">
+            <label for="studentName">Student Name</label>
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter your name"
+            >
+        </div>
 
-        <button type="button"
-                id="studentBtn"
-                class="active"
-                onclick="selectRole('Student')">
-            👩‍🎓 Student
-        </button>
+        <div id="accountFields" style="display:none;">
 
-        <button type="button"
-                id="adminBtn"
-                onclick="selectRole('Admin')">
-            👩‍🏫 Admin
-        </button>
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username"
+            >
 
-    </div>
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+            >
 
-    <form onsubmit="handleLogin(event)">
+        </div>
 
-        <label for="studentName" id="nameLabel">
-            Enter Your Name
-        </label>
-
-        <input
-            type="text"
-            id="studentName"
-            placeholder="Enter your name"
-            autocomplete="name"
-            required
-        >
-
-        <button type="submit" class="login-btn">
-            Login
-        </button>
+        <button type="submit">Login</button>
 
     </form>
 
-    <p class="footer">
-        © 2026 LearnEasy | Learn • Explore • Grow
+    <p class="message">
+        LearnEasy - Making Learning Easy and Fun! 💜
     </p>
 
 </div>
 
 <script>
 
-// SELECT LOGIN ROLE
+    function changeLoginFields() {
 
-let selectedRole = "Student";
+        const role = document.getElementById("role").value;
 
-function selectRole(role) {
+        const studentFields =
+            document.getElementById("studentFields");
 
-    selectedRole = role;
+        const accountFields =
+            document.getElementById("accountFields");
 
-    document.getElementById("studentBtn")
-        .classList.toggle("active", role === "Student");
-
-    document.getElementById("adminBtn")
-        .classList.toggle("active", role === "Admin");
-
-    document.getElementById("nameLabel").textContent =
-        role === "Student" ? "Enter Student Name" : "Enter Admin Name";
-
-    document.getElementById("studentName").placeholder =
-        role === "Student" ? "Enter student name" : "Enter admin name";
-
-}
-
-
-// HANDLE LOGIN
-
-function handleLogin(event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("studentName").value.trim();
-
-    if (name === "") {
-        alert("Please enter your name!");
-        return;
-    }
-
-
-    // STUDENT LOGIN
-
-    if (selectedRole === "Student") {
-
-        let students = JSON.parse(
-            localStorage.getItem("studentRecords") || "[]"
-        );
-
-        let student = students.find(
-            s => s.name.toLowerCase() === name.toLowerCase()
-        );
-
-        // CREATE NEW STUDENT RECORD
-
-        if (!student) {
-
-            student = {
-                id: Date.now().toString(),
-                name: name,
-                progress: {},
-                joined: new Date().toLocaleDateString()
-            };
-
-            students.push(student);
-
-            localStorage.setItem(
-                "studentRecords",
-                JSON.stringify(students)
-            );
+        if (role === "Student") {
+            studentFields.style.display = "block";
+            accountFields.style.display = "none";
+        } else {
+            studentFields.style.display = "none";
+            accountFields.style.display = "block";
         }
-
-        // SAVE LOGIN INFORMATION
-
-        sessionStorage.setItem("activeStudentId", student.id);
-
-        sessionStorage.setItem("userName", student.name);
-
-        localStorage.setItem("studentName", student.name);
-
-        localStorage.setItem("userRole", "Student");
-
-        // OPEN STUDENT DASHBOARD
-
-        window.location.href = "student-dashboard.html";
-
-        return;
     }
 
+    document.getElementById("loginForm").addEventListener(
+        "submit",
+        function(event) {
 
-    // ADMIN / TEACHER LOGIN
+            event.preventDefault();
 
-    if (selectedRole === "Admin") {
+            const role = document.getElementById("role").value;
 
-        sessionStorage.setItem("userName", name);
+            // STUDENT LOGIN: NAME ONLY
 
-        sessionStorage.setItem("userRole", "Admin");
+            if (role === "Student") {
 
-        localStorage.setItem("userRole", "Admin");
+                const name = document
+                    .getElementById("studentName")
+                    .value.trim();
 
-        // OPEN EXISTING TEACHER DASHBOARD
+                if (name === "") {
+                    alert("Please enter your name!");
+                    return;
+                }
 
-        window.location.href = "teacher-dashboard.html";
+                let students = JSON.parse(
+                    localStorage.getItem("studentRecords") || "[]"
+                );
 
-        return;
-    }
+                let student = students.find(
+                    s => s.name.toLowerCase() === name.toLowerCase()
+                );
 
-}
+                if (!student) {
+
+                    student = {
+                        id: Date.now().toString(),
+                        name: name,
+                        progress: {},
+                        joined: new Date().toLocaleDateString()
+                    };
+
+                    students.push(student);
+
+                    localStorage.setItem(
+                        "studentRecords",
+                        JSON.stringify(students)
+                    );
+                }
+
+                sessionStorage.setItem(
+                    "activeStudentId",
+                    student.id
+                );
+
+                sessionStorage.setItem(
+                    "userName",
+                    student.name
+                );
+
+                sessionStorage.setItem("userRole", "Student");
+
+                localStorage.setItem("studentName", student.name);
+
+                // Used by the Student Progress page
+                localStorage.setItem(
+                    "learnEasyStudentName",
+                    student.name
+                );
+
+                window.location.href = "student-dashboard.html";
+
+                return;
+            }
+
+            // PARENT AND TEACHER LOGIN
+
+            const username = document
+                .getElementById("username")
+                .value.trim();
+
+            const password = document
+                .getElementById("password")
+                .value;
+
+            if (username === "" || password.trim() === "") {
+                alert("Please enter both username and password!");
+                return;
+            }
+
+            sessionStorage.setItem("userName", username);
+            sessionStorage.setItem("userRole", role);
+
+            if (role === "Parent") {
+                window.location.href = "parent-dashboard.html";
+            }
+
+            else if (role === "Teacher") {
+                window.location.href = "teacher-dashboard.html";
+            }
+
+        }
+    );
 
 </script>
 
