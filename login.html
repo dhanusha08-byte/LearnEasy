@@ -1,7 +1,211 @@
 
-// STUDENT LOGIN
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnEasy - Login</title>
 
-if (selectedRole === "Student") {
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #E5ECFA, #F8EAF3);
+            color: #34445A;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(70, 80, 120, 0.12);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #4779AD;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #77849A;
+            margin-bottom: 28px;
+        }
+
+        .role-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .role-buttons button {
+            flex: 1;
+            padding: 13px 8px;
+            background: #EDF2FA;
+            color: #4779AD;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .role-buttons button.active {
+            background: #DCE8F8;
+            border-color: #78A9DC;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D5DFED;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #78A9DC;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #78A9DC;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #5E91C7;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #8994A5;
+        }
+
+        @media(max-width: 450px) {
+            .login-container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">🎓</div>
+
+    <h1>LearnEasy</h1>
+
+    <p class="subtitle">
+        Making Learning Easy and Fun!
+    </p>
+
+    <div class="role-buttons">
+
+        <button type="button"
+                id="studentBtn"
+                class="active"
+                onclick="selectRole('Student')">
+            👩‍🎓 Student
+        </button>
+
+        <button type="button"
+                id="adminBtn"
+                onclick="selectRole('Admin')">
+            👩‍🏫 Admin
+        </button>
+
+    </div>
+
+    <form onsubmit="handleLogin(event)">
+
+        <label for="studentName" id="nameLabel">
+            Enter Your Name
+        </label>
+
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Enter your name"
+            autocomplete="name"
+            required
+        >
+
+        <button type="submit" class="login-btn">
+            Login
+        </button>
+
+    </form>
+
+    <p class="footer">
+        © 2026 LearnEasy | Learn • Explore • Grow
+    </p>
+
+</div>
+
+<script>
+
+// SELECT LOGIN ROLE
+
+let selectedRole = "Student";
+
+function selectRole(role) {
+
+    selectedRole = role;
+
+    document.getElementById("studentBtn")
+        .classList.toggle("active", role === "Student");
+
+    document.getElementById("adminBtn")
+        .classList.toggle("active", role === "Admin");
+
+    document.getElementById("nameLabel").textContent =
+        role === "Student" ? "Enter Student Name" : "Enter Admin Name";
+
+    document.getElementById("studentName").placeholder =
+        role === "Student" ? "Enter student name" : "Enter admin name";
+
+}
+
+
+// HANDLE LOGIN
+
+function handleLogin(event) {
+
+    event.preventDefault();
 
     const name = document.getElementById("studentName").value.trim();
 
@@ -10,42 +214,76 @@ if (selectedRole === "Student") {
         return;
     }
 
-    // Get previously saved students
-    let students = JSON.parse(
-        localStorage.getItem("studentRecords") || "[]"
-    );
 
-    // Find existing student by name
-    let student = students.find(
-        s => s.name.toLowerCase() === name.toLowerCase()
-    );
+    // STUDENT LOGIN
 
-    // Create a new record if student is new
-    if (!student) {
+    if (selectedRole === "Student") {
 
-        student = {
-            id: Date.now().toString(),
-            name: name,
-            progress: {},
-            joined: new Date().toLocaleDateString()
-        };
-
-        students.push(student);
-
-        localStorage.setItem(
-            "studentRecords",
-            JSON.stringify(students)
+        let students = JSON.parse(
+            localStorage.getItem("studentRecords") || "[]"
         );
+
+        let student = students.find(
+            s => s.name.toLowerCase() === name.toLowerCase()
+        );
+
+        // CREATE NEW STUDENT RECORD
+
+        if (!student) {
+
+            student = {
+                id: Date.now().toString(),
+                name: name,
+                progress: {},
+                joined: new Date().toLocaleDateString()
+            };
+
+            students.push(student);
+
+            localStorage.setItem(
+                "studentRecords",
+                JSON.stringify(students)
+            );
+        }
+
+        // SAVE LOGIN INFORMATION
+
+        sessionStorage.setItem("activeStudentId", student.id);
+
+        sessionStorage.setItem("userName", student.name);
+
+        localStorage.setItem("studentName", student.name);
+
+        localStorage.setItem("userRole", "Student");
+
+        // OPEN STUDENT DASHBOARD
+
+        window.location.href = "student-dashboard.html";
+
+        return;
     }
 
-    // Remember the currently logged-in student
-    sessionStorage.setItem("activeStudentId", student.id);
-    sessionStorage.setItem("userName", student.name);
 
-    localStorage.setItem("studentName", student.name);
-    localStorage.setItem("userRole", "Student");
+    // ADMIN / TEACHER LOGIN
 
-    window.location.href = "student-dashboard.html";
+    if (selectedRole === "Admin") {
 
-    return;
+        sessionStorage.setItem("userName", name);
+
+        sessionStorage.setItem("userRole", "Admin");
+
+        localStorage.setItem("userRole", "Admin");
+
+        // OPEN EXISTING TEACHER DASHBOARD
+
+        window.location.href = "teacher-dashboard.html";
+
+        return;
+    }
+
 }
+
+</script>
+
+</body>
+</html>
